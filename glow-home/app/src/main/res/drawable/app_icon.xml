@@ -1,4 +1,7 @@
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item><shape android:shape="oval"><solid android:color="#1B1D24" /></shape></item>
-    <item android:drawable="@drawable/ic_grid" android:top="14dp" android:bottom="14dp" android:left="14dp" android:right="14dp" />
-</layer-list>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glow family icon: glass tile with a TV and sparkle on an ocean-blue glow. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@mipmap/ic_glow_bg" />
+    <foreground android:drawable="@drawable/ic_glow_foreground" />
+    <monochrome android:drawable="@drawable/ic_glow_monochrome" />
+</adaptive-icon>
