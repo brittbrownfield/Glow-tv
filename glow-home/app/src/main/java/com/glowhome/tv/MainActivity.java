@@ -95,7 +95,8 @@ public class MainActivity extends Activity {
         // Preview night mode from the Mac: --es night on|off|auto
         String nm = i.getStringExtra("night");
         if (nm != null) {
-            Weather.forceNight = nm.equals("on") ? Boolean.TRUE : nm.equals("off") ? Boolean.FALSE : null;
+            getSharedPreferences("glowhome", MODE_PRIVATE).edit().putString("night_mode", nm.equals("on") || nm.equals("off") ? nm : "auto").apply();
+            Weather.loadNightPref(this);   // same setting as in Glow Settings
             lastNight = null;   // re-apply on next check
             artwork.skip();
         }
@@ -136,7 +137,13 @@ public class MainActivity extends Activity {
             wxTemp = temp;
             applyDayNightWeather();
         });
-        fx.setRunning(true);
+        // Settings from Glow Settings: night mode and weather effects.
+        Weather.loadNightPref(this);
+        lastNight = null;
+        boolean fxOn = getSharedPreferences("glowhome", MODE_PRIVATE).getBoolean("fx_on", true);
+        fx.setVisibility(fxOn && !trendingPanel.isOpen() ? View.VISIBLE : View.INVISIBLE);
+        fx.setRunning(fxOn);
+        Updater.dailyCheck(this, r -> Toast.makeText(this, "Glow Home " + r.versionName + " is available — open Glow Settings to install it", Toast.LENGTH_LONG).show());
         nightHandler.removeCallbacks(nightCheck);
         nightHandler.post(nightCheck);
         trending.refreshIfStale(null);   // keep Trending Now ready so it opens instantly
@@ -295,7 +302,8 @@ public class MainActivity extends Activity {
 
     private void onScores(List<Sports.Game> games) {
         List<Sports.Game> live = new ArrayList<>();
-        for (Sports.Game g : games) if ("in".equals(g.state)) live.add(g);
+        boolean pillOn = getSharedPreferences("glowhome", MODE_PRIVATE).getBoolean("scores_home", true);   // Glow Settings
+        if (pillOn) for (Sports.Game g : games) if ("in".equals(g.state)) live.add(g);
         String current = liveIndex < liveGames.size() ? liveGames.get(liveIndex).eventId : null;
         liveGames = live;
         if (live.isEmpty()) {

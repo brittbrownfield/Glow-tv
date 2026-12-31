@@ -47,6 +47,12 @@ final class Weather {
     /** Preview from the Mac: TRUE/FALSE forces night/day, null follows the sun. */
     static volatile Boolean forceNight;
 
+    /** Night mode from Glow Settings: "auto" (follows sunset), "on" or "off". */
+    static void loadNightPref(android.content.Context c) {
+        String m = c.getSharedPreferences("glowhome", android.content.Context.MODE_PRIVATE).getString("night_mode", "auto");
+        forceNight = "on".equals(m) ? Boolean.TRUE : "off".equals(m) ? Boolean.FALSE : null;
+    }
+
     /** True between sunset and sunrise in the weather location (falls back to 7pm–6am). */
     static boolean isNight() {
         if (forceNight != null) return forceNight;

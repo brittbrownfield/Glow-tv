@@ -8,6 +8,10 @@
     <!-- Downloads the scenic background photos (pictures only, nothing about the user is sent). -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Installs Glow Home updates from the GitHub repo (you confirm each one; also needs
+         "Install unknown apps" allowed for Glow Home). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
@@ -48,6 +52,24 @@
             android:exported="false"
             android:excludeFromRecents="true"
             android:screenOrientation="landscape" />
+
+        <!-- "Glow Settings": its own entry in the app drawer and the TV's app list. -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="Glow Settings"
+            android:banner="@drawable/settings_banner"
+            android:icon="@drawable/settings_banner"
+            android:taskAffinity="com.glowhome.tv.settings"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver android:name=".Updater$Result" android:exported="false" />
 
         <!-- Glow TV screensaver (chosen in Settings > System > Ambient mode / Screen saver). -->
         <service

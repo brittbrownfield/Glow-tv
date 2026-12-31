@@ -96,11 +96,14 @@ final class Apps {
         Intent q = new Intent(Intent.ACTION_MAIN).addCategory(category);
         for (ResolveInfo ri : pm.queryIntentActivities(q, 0)) {
             ActivityInfo ai = ri.activityInfo;
-            if (HIDDEN.contains(ai.packageName) || out.containsKey(ai.packageName)) continue;
-            App app = cache.get(ai.packageName);
+            // Glow Home itself is hidden, except its "Glow Settings" entry (listed under its own key).
+            boolean glowSettings = ai.packageName.equals(ctx.getPackageName()) && ai.name.endsWith(".SettingsActivity");
+            String key = glowSettings ? ai.packageName + ".settings" : ai.packageName;
+            if ((HIDDEN.contains(ai.packageName) && !glowSettings) || out.containsKey(key)) continue;
+            App app = cache.get(key);
             if (app == null) {
                 app = new App();
-                app.pkg = ai.packageName;
+                app.pkg = key;
                 app.component = new ComponentName(ai.packageName, ai.name);
                 app.label = String.valueOf(ri.loadLabel(pm));
                 app.banner = ai.loadBanner(pm);

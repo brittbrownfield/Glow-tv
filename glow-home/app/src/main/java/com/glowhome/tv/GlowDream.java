@@ -154,9 +154,12 @@ public class GlowDream extends DreamService {
     @Override
     public void onDreamingStarted() {
         super.onDreamingStarted();
+        Weather.loadNightPref(this);   // Glow Settings
         artwork.start(this::show);
         weather.start((icon, temp, code, day) -> { wxCode = code; wxTemp = temp; applyWeather(); });
-        fx.setRunning(true);
+        boolean fxOn = getSharedPreferences("glowhome", MODE_PRIVATE).getBoolean("fx_on", true);   // Glow Settings
+        fx.setVisibility(fxOn ? View.VISIBLE : View.INVISIBLE);
+        fx.setRunning(fxOn);
         handler.post(nightCheck);
         sports.start(scores::show);
     }

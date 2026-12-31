@@ -233,7 +233,8 @@ class ScoresPanel extends FrameLayout {
 
     /** Called after each render: starts / keeps / stops the open-close cycle for the game on show. */
     private void updateStatsCycle(Sports.Game g, boolean justScored) {
-        boolean live = g != null && "in".equals(g.state);
+        boolean statsOn = getContext().getSharedPreferences("glowhome", Context.MODE_PRIVATE).getBoolean("dream_stats", true);   // Glow Settings
+        boolean live = statsOn && g != null && "in".equals(g.state);
         if (!live) { statsHandler.removeCallbacksAndMessages(null); statsEvent = null; if (statsOpen) setStatsOpen(false); return; }
         if (!g.eventId.equals(statsEvent)) {
             // New game on show: start closed, open after a short moment.
