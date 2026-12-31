@@ -12,6 +12,10 @@
          "Install unknown apps" allowed for Glow Home). -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
+    <!-- Lets Glow Settings change the screensaver timer ("Modify system settings"; granted once
+         from the Mac: appops set com.glowhome.tv WRITE_SETTINGS allow). -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
