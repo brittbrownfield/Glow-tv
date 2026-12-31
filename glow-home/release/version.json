@@ -1,6 +1,6 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1",
+  "versionCode": 3,
+  "versionName": "1.2",
   "apk": "glow-home.apk",
-  "notes": "Glow Settings app (check for updates + settings), updates from GitHub"
+  "notes": "New Glow Settings design and tile"
 }
