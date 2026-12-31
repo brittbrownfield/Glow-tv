@@ -280,7 +280,6 @@ public class SettingsActivity extends Activity {
         toggle("Check every day", "Tells you on the home screen when there's an update", "upd_auto", true);
         action("Allow installing updates", "Android asks this once for Glow TV",
                 () -> Updater.canInstall(this) ? "Allowed" : "Not allowed", () -> Updater.openInstallPermission(this));
-        info("Installed version", Updater.installedName(this));
     }
 
     private void buildHome() {
@@ -296,19 +295,42 @@ public class SettingsActivity extends Activity {
             sp.edit().remove("trending_at").apply();
             toast("Trending will refresh when you go back home");
         });
-        info("TMDB / OMDb keys", sp.getString("tmdb_key", "").isEmpty() ? "Not set" : "Set (kept on this TV)");
+        info("TMDB / OMDb keys", sp.getString("tmdb_key", "").isEmpty() ? "Not set" : "Set",
+                "The keys are kept only on this TV and are set from the Mac");
     }
 
     private void buildScreensaver() {
+        timerChoice();
         toggle("Live game stats", "The scores panel grows to show stats during a game", "dream_stats", true);
-        info("Starts after", timeout());
-        action("Screensaver settings", "The TV's own screensaver options", () -> "Open", () -> open(Settings.ACTION_DREAM_SETTINGS));
+        String saver = Settings.Secure.getString(getContentResolver(), "screensaver_components");
+        boolean glow = saver != null && saver.startsWith(getPackageName());
+        action("Screensaver", glow ? "Glow TV's photos, clock and scores" : "Another screensaver is chosen",
+                () -> glow ? "Glow TV" : "Change", () -> {
+                    open(Settings.ACTION_SETTINGS);
+                    toast("Go to System → Ambient mode / Screen saver");
+                });
+    }
+
+    /** "Starts after": cycles through common times and changes the TV's own setting. */
+    private void timerChoice() {
+        int[] mins = {5, 10, 15, 30, 60, 120, 240};
+        Chip chip = new Chip("‹  " + timeout() + "  ›");
+        card("Starts after", "How long the TV waits before the screensaver", chip, () -> {
+            if (!Settings.System.canWrite(this)) {
+                toast("Glow TV needs a one-time permission to change this (set up from the Mac)");
+                return;
+            }
+            int cur = Settings.System.getInt(getContentResolver(), Settings.System.SCREEN_OFF_TIMEOUT, 30 * 60000) / 60000;
+            int next = mins[0];
+            for (int m : mins) if (m > cur) { next = m; break; }
+            Settings.System.putInt(getContentResolver(), Settings.System.SCREEN_OFF_TIMEOUT, next * 60000);
+            chip.setText("‹  " + timeout() + "  ›");
+        });
     }
 
     private void buildWeather() {
         String place = sp.getString("wx_label", "");
-        info("Location", place.isEmpty() ? "Not set" : place);
-        info("Changing the location", "From the Mac (ask Claude)");
+        info("Location", place.isEmpty() ? "Not set" : place, "To change the place, ask Claude from the Mac");
     }
 
     private void buildXbox() {
@@ -428,9 +450,10 @@ public class SettingsActivity extends Activity {
         return chip;
     }
 
-    private void info(String label, String value) {
+    /** Read-only row: shows a value; OK explains how it's changed. */
+    private void info(String label, String value, String explain) {
         TextView v = Ui.text(this, value, 15, 0xB3FFFFFF, false);
-        card(label, null, v, null);
+        card(label, null, v, () -> toast(explain));
     }
 
     private static String nameOf(String value, String[] values, String[] names) {
