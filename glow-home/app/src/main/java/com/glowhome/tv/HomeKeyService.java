@@ -7,10 +7,10 @@ import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 
 /**
- * Keeps Glow Home as the home screen on Google TV:
- *  - the remote's Home button opens Glow Home, and
+ * Keeps Glow TV as the home screen on Google TV:
+ *  - the remote's Home button opens Glow TV, and
  *  - if Google's own home screen pops up anyway (waking from the screensaver,
- *    backing out of an app), Glow Home is brought straight back in front of it.
+ *    backing out of an app), Glow TV is brought straight back in front of it.
  * It only sees the Home key and the name of the window that opened; it never
  * reads anything on screen. Turn it off in Settings > System > Accessibility.
  */
@@ -56,7 +56,7 @@ public class HomeKeyService extends AccessibilityService {
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP
                     | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED | Intent.FLAG_ACTIVITY_NO_ANIMATION);
             startActivity(i);
-            Log.i(TAG, "opened Glow Home (" + why + ")");
+            Log.i(TAG, "opened Glow TV (" + why + ")");
             return true;
         } catch (Exception e) {
             Log.e(TAG, "launch failed", e);

@@ -30,7 +30,7 @@ import javax.net.ssl.X509TrustManager;
  * (a secure WebSocket on port 3001). Used to switch the TV's HDMI input:
  * the Xbox is on HDMI 1, the onn (through the Govee sync box) on HDMI 2.
  *
- * Pairing happens once: the TV shows a prompt asking to allow Glow Home, you accept with the
+ * Pairing happens once: the TV shows a prompt asking to allow Glow TV, you accept with the
  * LG remote, and the TV hands back a key that is stored only on the onn.
  */
 final class LgTv {
@@ -46,7 +46,7 @@ final class LgTv {
 
     static void setHost(Context c, String host) { prefs(c).edit().putString("lg_host", host.trim()).apply(); }
 
-    /** Asks the TV to allow Glow Home (a prompt appears on the LG; accept it with the LG remote within a minute). */
+    /** Asks the TV to allow Glow TV (a prompt appears on the LG; accept it with the LG remote within a minute). */
     static void pair(Context c) {
         Context app = c.getApplicationContext();
         IO.execute(() -> {

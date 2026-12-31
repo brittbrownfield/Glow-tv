@@ -18,7 +18,7 @@ import android.widget.TextClock;
 import android.widget.TextView;
 
 /**
- * Glow Home's screensaver: the same seasonal (and night-time) photos as the home screen,
+ * Glow TV's screensaver: the same seasonal (and night-time) photos as the home screen,
  * slowly fading and drifting, with a large clock, the date and the weather.
  * Any button on the remote ends it.
  */

@@ -23,7 +23,7 @@
     </queries>
 
     <application
-        android:label="Glow Home"
+        android:label="Glow TV"
         android:icon="@drawable/app_icon"
         android:banner="@drawable/app_banner"
         android:theme="@style/GlowTheme">
@@ -49,11 +49,11 @@
             android:excludeFromRecents="true"
             android:screenOrientation="landscape" />
 
-        <!-- Glow Home screensaver (chosen in Settings > System > Ambient mode / Screen saver). -->
+        <!-- Glow TV screensaver (chosen in Settings > System > Ambient mode / Screen saver). -->
         <service
             android:name=".GlowDream"
             android:exported="true"
-            android:label="Glow Home"
+            android:label="Glow TV"
             android:permission="android.permission.BIND_DREAM_SERVICE">
             <intent-filter>
                 <action android:name="android.service.dreams.DreamService" />
@@ -63,7 +63,7 @@
 
         <service
             android:name=".HomeKeyService"
-            android:label="Glow Home – Home button"
+            android:label="Glow TV – Home button"
             android:exported="true"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>

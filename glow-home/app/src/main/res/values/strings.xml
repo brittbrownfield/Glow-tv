@@ -1,3 +1,3 @@
 <resources>
-    <string name="home_key_desc">Keeps Glow Home as your home screen: the remote\'s Home button opens Glow Home, and if Google\'s home screen appears it is replaced by Glow Home. It only notices the Home button and which app\'s window opened; it never reads what is on screen.</string>
+    <string name="home_key_desc">Keeps Glow TV as your home screen: the remote\'s Home button opens Glow TV, and if Google\'s home screen appears it is replaced by Glow TV. It only notices the Home button and which app\'s window opened; it never reads what is on screen.</string>
 </resources>

@@ -1,4 +1,4 @@
-# Glow Home
+# Glow TV
 
 An ad-free home screen for Google TV / Android TV (built and tested on an onn 4K Plus and a
 Chromecast with Google TV). Plain Java, no AndroidX or other libraries.
@@ -16,7 +16,7 @@ Chromecast with Google TV). Plain Java, no AndroidX or other libraries.
 - **Football scores** (ESPN's public scoreboard): a live-score pill on the home screen with a stats
   drop-down, and a "Your teams" panel on the screensaver. Teams are set in `Sports.java`.
 - **Home button helper** (`HomeKeyService`, an accessibility service) so the remote's Home button
-  opens Glow Home instead of the stock launcher.
+  opens Glow TV instead of the stock launcher.
 - Optional: an **Xbox tile** that switches an LG webOS TV's HDMI input (`LgTv.java`) and sets
   Govee sync-box lights (`Govee.java`).
 
@@ -42,5 +42,5 @@ adb shell am start -n com.glowhome.tv/.MainActivity --es wx_lat 32.78 --es wx_lo
 
 Optional extras: `night on|off|auto`, `trending on|off`, `lg_host IP` / `lg_pair 1`, `govee_key KEY`.
 
-Then turn on **Settings → System → Accessibility → Glow Home – Home button** on the TV, and pick
-Glow Home as the screensaver.
+Then turn on **Settings → System → Accessibility → Glow TV – Home button** on the TV, and pick
+Glow TV as the screensaver.
